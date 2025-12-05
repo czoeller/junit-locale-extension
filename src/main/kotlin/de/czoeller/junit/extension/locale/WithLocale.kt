@@ -1,6 +1,8 @@
 package de.czoeller.junit.extension.locale
 
 import org.junit.jupiter.api.extension.ExtendWith
+import org.junit.jupiter.api.parallel.ResourceAccessMode
+import org.junit.jupiter.api.parallel.ResourceLock
 
 @Retention(AnnotationRetention.RUNTIME)
 @Target(
@@ -11,4 +13,5 @@ import org.junit.jupiter.api.extension.ExtendWith
     AnnotationTarget.VALUE_PARAMETER
 )
 @ExtendWith(WithLocaleExtension::class)
+@ResourceLock(value = "de.czoeller.junit.extension.locale:jvm-locale", mode = ResourceAccessMode.READ_WRITE)
 annotation class WithLocale(vararg val value: String)
