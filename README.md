@@ -79,6 +79,14 @@ parameters; they are supplied as one argument tuple for each locale.
 
 Artifacts `sourcesJar` and `javadocJar` are published via the `mavenJava` publication for JitPack compatibility.
 
+## Releases
+
+Create and push a semantic-version tag prefixed with `v`, for example `v0.1.1`.
+The release workflow verifies the build, publishes artifacts to Maven Local as a
+packaging check, creates a GitHub Release with JARs, sources, Javadoc, POM, and
+checksums, and makes the tag available to JitPack. The dependency version does
+not need a manual Gradle change: the workflow derives it from the tag.
+
 ## License
 
 MIT License – see [LICENSE](LICENSE).
