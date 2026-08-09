@@ -53,17 +53,17 @@ class ClassLevelWithLocaleExtensionTest {
 If no tags are provided, the current default locale is used once.
 
 When a test template has more than one `String` or `Locale` parameter, identify
-the parameter to receive the configured locale by starting its name with `locale`:
+the parameter to receive the configured locale with `@LocaleParameter`:
 
 ```kotlin
 @TestTemplate
 @WithLocale("de-DE")
-fun `uses another String parameter`(locale: Locale, input: String) {
+fun `uses another String parameter`(@LocaleParameter locale: Locale, input: String) {
     // `input` can be supplied by another ParameterResolver.
 }
 ```
 
-Without exactly one parameter starting with `locale` in this situation, the
+Without exactly one `@LocaleParameter` in this situation, the
 extension fails with a `ParameterResolutionException` instead of guessing.
 
 `@ValueSource` can be used on the same `@TestTemplate`. With one non-locale

@@ -40,7 +40,7 @@ class ClassLevelWithLocaleExtensionTest {
     @ValueSource(strings = ["testInput1", "testInput2"])
     fun `class level annotation provides locales and other parameter not interfered`(
         input1: String,
-        locale: Locale,
+        @LocaleParameter locale: Locale,
         input2: String
     ) {
         assertTrue(setOf("de", "en").contains(locale.language))

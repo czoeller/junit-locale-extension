@@ -154,13 +154,18 @@ class WithLocaleExtension : TestTemplateInvocationContextProvider {
             val candidates = parameters.filter {
                 it.type == String::class.java || it.type == Locale::class.java
             }
+            val marked = parameters.filter { it.isAnnotationPresent(LocaleParameter::class.java) }
+            marked.firstOrNull { it !in candidates }?.let { parameter ->
+                throw ParameterResolutionException(
+                    "@LocaleParameter can only annotate String or Locale parameters; found ${parameter.type.name}."
+                )
+            }
             return when {
                 candidates.size <= 1 -> candidates.singleOrNull()
-                candidates.count { it.name.startsWith("locale", ignoreCase = true) } == 1 ->
-                    candidates.single { it.name.startsWith("locale", ignoreCase = true) }
+                marked.size == 1 -> marked.single()
                 else -> throw ParameterResolutionException(
                     "Multiple String or Locale parameters found. " +
-                        "Name exactly one parameter starting with 'locale' (for example, locale or localeTag)."
+                        "Annotate exactly one with @LocaleParameter."
                 )
             }
         }
