@@ -15,6 +15,7 @@ dependencies {
     val junitVersion = "5.14.1"
     implementation(platform("org.junit:junit-bom:$junitVersion"))
     implementation("org.junit.jupiter:junit-jupiter-api")
+    implementation("org.junit.jupiter:junit-jupiter-params")
     testImplementation("org.junit.jupiter:junit-jupiter-engine")
     testImplementation(kotlin("test"))
 }
